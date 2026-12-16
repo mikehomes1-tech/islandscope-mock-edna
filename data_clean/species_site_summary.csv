@@ -1,0 +1,21 @@
+site_name,scientific_name,common_name,taxon_group,conservation_status,iucn_status,realm,n_replicates_detected,total_reads_adj,mean_pct_match,n_site_samples,detection_ratio,detection_pct
+Kelp Point,Hypsypops rubicundus,Garibaldi,Fish,Native,LC,Marine,1,4300,99.7,3,1/3,33
+Kelp Point,Mytilus californianus,California Mussel,Invertebrate,Native,LC,Marine,2,1350,99.6,3,2/3,67
+Kelp Point,Oxyjulis californica,Senorita,Fish,Native,LC,Marine,2,15900,99.6,3,2/3,67
+Kelp Point,Paralabrax clathratus,Kelp Bass,Fish,Native,LC,Marine,2,25290,99.8,3,2/3,67
+Kelp Point,Sargassum horneri,Devil Weed,Algae,Invasive,NE,Marine,1,310,99.3,3,1/3,33
+Kelp Point,Stereolepis gigas,Giant Sea Bass,Fish,Threatened,CR,Marine,1,290,99.4,3,1/3,33
+Kelp Point,Strongylocentrotus purpuratus,Purple Sea Urchin,Invertebrate,Native,LC,Marine,2,7700,99.5,3,2/3,67
+North Cove,Paralabrax clathratus,Kelp Bass,Fish,Native,LC,Marine,2,9290,99.6,3,2/3,67
+North Cove,Rattus rattus,Black Rat,Mammal,Invasive,LC,Terrestrial Runoff,2,535,99.8,3,2/3,67
+North Cove,Sargassum horneri,Devil Weed,Algae,Invasive,NE,Marine,3,4140,99.5,3,3/3,100
+North Cove,Strongylocentrotus purpuratus,Purple Sea Urchin,Invertebrate,Native,LC,Marine,2,3150,99.4,3,2/3,67
+North Cove,Undaria pinnatifida,Wakame,Algae,Invasive,NE,Marine,3,4820,99.7,3,3/3,100
+Seabird Bluff,Haliotis cracherodii,Black Abalone,Invertebrate,Threatened,CR,Marine,2,2430,99.7,3,2/3,67
+Seabird Bluff,Hypsypops rubicundus,Garibaldi,Fish,Native,LC,Marine,2,11500,99.8,3,2/3,67
+Seabird Bluff,Oxyjulis californica,Senorita,Fish,Native,LC,Marine,2,15800,99.6,3,2/3,67
+Seabird Bluff,Paralabrax clathratus,Kelp Bass,Fish,Native,LC,Marine,2,22190,99.8,3,2/3,67
+Seabird Bluff,Stereolepis gigas,Giant Sea Bass,Fish,Threatened,CR,Marine,1,430,99.5,3,1/3,33
+Seabird Bluff,Strongylocentrotus purpuratus,Purple Sea Urchin,Invertebrate,Native,LC,Marine,1,3200,99.4,3,1/3,33
+Seabird Bluff,Synthliboramphus scrippsi,Scripps's Murrelet,Seabird,Threatened,VU,Coastal Seabird,2,1130,99.2,3,2/3,67
+Seabird Bluff,Urocyon littoralis,Channel Island Fox,Mammal,Endemic,NT,Terrestrial Runoff,1,185,99.4,3,1/3,33

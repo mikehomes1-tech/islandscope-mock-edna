@@ -1,0 +1,14 @@
+scientific_name,common_name,conservation_status,iucn_status,realm
+Paralabrax clathratus,Kelp Bass,Native,LC,Marine
+Oxyjulis californica,Senorita,Native,LC,Marine
+Hypsypops rubicundus,Garibaldi,Native,LC,Marine
+Strongylocentrotus purpuratus,Purple Sea Urchin,Native,LC,Marine
+Mytilus californianus,California Mussel,Native,LC,Marine
+Urocyon littoralis,Channel Island Fox,Endemic,NT,Terrestrial Runoff
+Haliotis cracherodii,Black Abalone,Threatened,CR,Marine
+Stereolepis gigas,Giant Sea Bass,Threatened,CR,Marine
+Synthliboramphus scrippsi,Scripps's Murrelet,Threatened,VU,Coastal Seabird
+Rattus rattus,Black Rat,Invasive,LC,Terrestrial Runoff
+Undaria pinnatifida,Wakame,Invasive,NE,Marine
+Sargassum horneri,Devil Weed,Invasive,NE,Marine
+Homo sapiens,Human,Contaminant,NA,Lab/Field Control

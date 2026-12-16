@@ -1,0 +1,12 @@
+Sample ID,Kit-ID,Collection Date,Site Name,Lat,Lon,Volume Filtered (ml),Site Description
+IS-26-001,KIT-A101,2026-10-12,Seabird Bluff,34.0121,-119.4182,1000,Restored rocky headland below seabird colony
+IS-26-002,KIT-A102,10/12/2026,seabird bluff ,34.0125,-119.4179,1000 mL,Restored rocky headland below seabird colony
+IS-26-003,KIT-A103,2026-10-12,Seabird Bluff,34.0118,-119.4188,1000,Restored rocky headland below seabird colony
+IS-26-004,KIT-B201,2026-10-13,Kelp Point,33.9984,-119.4051,1000,Exposed giant kelp reef shoreline
+IS-26-004,KIT-B201,2026-10-13,Kelp Point,33.9984,-119.4051,1000,Exposed giant kelp reef shoreline
+IS-26-005,KIT-B202,2026/10/13,KELP POINT,33.9979,-119.4046,950,Exposed giant kelp reef shoreline
+IS-26-006,KIT-B203,2026-10-13,Kelp Point,33.999,-119.4055,NA,Exposed giant kelp reef shoreline
+IS-26-007,KIT-C301,10/14/2026,North Cove,34.0245,-119.391,1000,Sheltered anchorage near landing pier
+IS-26-008,KIT-C302,2026-10-14,north cove,34.0249,-119.3905,1000 mL,Sheltered anchorage near landing pier
+IS-26-009,KIT-C303,2026-10-14,North Cove,34.0241,-119.3914,500,Sheltered anchorage near landing pier (clogged filter)
+IS-26-BLK1,KIT-BLK01,2026-10-14,Field Blank,NA,NA,1000,Distilled water negative control

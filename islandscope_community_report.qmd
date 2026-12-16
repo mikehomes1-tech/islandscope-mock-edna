@@ -1,0 +1,163 @@
+---
+title: "IslandScope Shoreline eDNA Monitoring Report"
+subtitle: "Community Biodiversity & Biosecurity Summary — Mock Channel Island"
+author: "Mike Homes (Mock Portfolio Project)"
+date: today
+format:
+  html:
+    theme: flatly
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    embed-resources: true
+    smooth-scroll: true
+params:
+  island_name: "Mock Channel Island"
+  survey_period: "October 2026"
+  min_reads: 10
+  min_pct_match: 97.0
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(tidyverse)
+library(knitr)
+
+clean_meta      <- read_csv("data_clean/clean_sample_metadata.csv", show_col_types = FALSE)
+meta_qa         <- read_csv("data_clean/metadata_qa_summary.csv", show_col_types = FALSE)
+edna_qc         <- read_csv("data_clean/edna_qc_log.csv", show_col_types = FALSE)
+site_summary    <- read_csv("data_clean/site_biodiversity_summary.csv", show_col_types = FALSE)
+species_summary <- read_csv("data_clean/species_site_summary.csv", show_col_types = FALSE)
+priority        <- read_csv("data_clean/priority_detections.csv", show_col_types = FALSE)
+
+# Key summary metrics for inline narrative
+n_sites         <- n_distinct(site_summary$site_name)
+n_field_samples <- sum(clean_meta$sample_type == "Field Sample")
+n_flagged       <- sum(str_starts(clean_meta$qa_flag, "Flag:"))
+n_species       <- n_distinct(species_summary$scientific_name)
+n_native        <- n_distinct(species_summary$scientific_name[species_summary$conservation_status == "Native"])
+n_endemic       <- n_distinct(species_summary$scientific_name[species_summary$conservation_status == "Endemic"])
+n_threatened    <- n_distinct(species_summary$scientific_name[species_summary$conservation_status == "Threatened"])
+n_invasive      <- n_distinct(species_summary$scientific_name[species_summary$conservation_status == "Invasive"])
+```
+
+## Executive Summary
+
+During **`r params$survey_period`**, **`r n_field_samples` shoreline water samples** (plus one distilled-water field blank) were collected across **`r n_sites` coastal monitoring sites** around **`r params$island_name`**. Environmental DNA (eDNA) extracted from these water filters detects genetic traces shed by marine life as well as coastal birds and terrestrial mammals whose runoff reaches the shoreline—providing a non-invasive snapshot of **land–sea ecosystem health**.
+
+After rigorous quality control (negative-control blank subtraction, contaminant removal, and confidence thresholds of &ge;`r params$min_pct_match`% taxonomic match and &ge;`r params$min_reads` reads), this survey confirmed **`r n_species` unique species**:
+
+* **`r n_native` Native marine species** forming the core kelp-forest and rocky-reef community.
+* **`r n_endemic` Endemic species** (*Channel Island Fox*) detected via terrestrial runoff at Seabird Bluff.
+* **`r n_threatened` Threatened species** (*Black Abalone*, *Giant Sea Bass*, and *Scripps's Murrelet*).
+* **`r n_invasive` Invasive species** (*Black Rat*, *Wakame*, and *Devil Weed*), heavily concentrated near the North Cove landing pier.
+
+---
+
+## Priority Management Alerts
+
+::: {.callout-warning}
+### Biosecurity Alert: Invasive Species Concentrated at North Cove
+All three invasive species detected in this survey were confirmed at **North Cove** (the sheltered anchorage near the landing pier), including **Black Rat (*Rattus rattus*)** in 2 of 3 shoreline replicates and invasive seaweeds **Wakame (*Undaria pinnatifida*)** and **Devil Weed (*Sargassum horneri*)** in 3 of 3 replicates. **Devil Weed** also appeared in 1 of 3 replicates at **Kelp Point**, signaling potential outward spread from the landing zone.
+
+**Recommended Follow-Up:** Prioritize biosecurity inspection and rodent monitoring traps around the North Cove landing infrastructure, and conduct targeted dive or snorkel checks for invasive algae along the North Cove–Kelp Point corridor.
+:::
+
+::: {.callout-tip}
+### Conservation Highlight: Strong Native & Threatened Recovery at Seabird Bluff
+**Seabird Bluff**—the restored rocky headland below the seabird colony—recorded the highest overall biodiversity (`r site_summary$total_species[site_summary$site_name == "Seabird Bluff"]` species), **zero invasive detections**, and confirmed eDNA signals for all three threatened species (**Black Abalone**, **Giant Sea Bass**, and **Scripps's Murrelet**) alongside the endemic **Channel Island Fox**.
+:::
+
+### Confirmed Priority Species Detections
+
+```{r priority-table}
+priority |>
+  select(
+    Status = conservation_status,
+    `Common Name` = common_name,
+    `Scientific Name` = scientific_name,
+    Site = site_name,
+    Realm = realm,
+    `IUCN Status` = iucn_status,
+    `Replicates Detected` = detection_ratio
+  ) |>
+  kable(align = c("l", "l", "l", "l", "l", "c", "c"))
+```
+
+*IUCN codes: CR = Critically Endangered, VU = Vulnerable, NT = Near Threatened, LC = Least Concern, NE = Not Evaluated.*
+
+---
+
+## Site-by-Site Biodiversity Comparison
+
+Biodiversity and ecological integrity varied sharply across the three shoreline habitats. Restored **Seabird Bluff** supported the richest native and threatened community, **Kelp Point** maintained strong native reef diversity with early-stage invasive algae presence, and **North Cove** showed the lowest native richness alongside persistent invasive detections.
+
+![Shoreline species richness broken down by conservation status across the three monitoring sites.](outputs/figures/fig1_richness_by_status.png){width=100%}
+
+### Site Summary Table
+
+```{r site-summary-table}
+site_summary |>
+  select(
+    Site = site_name,
+    `Habitat Context` = site_description,
+    `Total Species` = total_species,
+    Native = n_native,
+    Endemic = n_endemic,
+    Threatened = n_threatened,
+    Invasive = n_invasive,
+    `Flagged Samples` = n_flagged_samples
+  ) |>
+  kable(align = c("l", "l", "c", "c", "c", "c", "c", "c"))
+```
+
+---
+
+## Land–Sea Connectivity & Detection Consistency
+
+Because eDNA sequencing read counts are influenced by species-specific shedding rates and laboratory amplification efficiency, raw read numbers do not directly equal population size or biomass. Instead, the matrix below reports **detection consistency across the 3 replicate water samples** collected at each site—giving managers a clear measure of confidence for each species presence.
+
+![Detection consistency across 3 replicate shoreline water samples per site, highlighting both marine species and land–sea terrestrial or seabird detections.](outputs/figures/fig2_detection_heatmap.png){width=100%}
+
+### How to Read These Results
+* **High-consistency detections (`2/3` or `3/3` replicates):** Indicate strong, repeatable local eDNA presence—such as *Black Abalone* and *Scripps's Murrelet* at Seabird Bluff, or *Black Rat*, *Wakame*, and *Devil Weed* at North Cove.
+* **Single-replicate detections (`1/3` replicates):** Often reflect mobile species passing through (*Giant Sea Bass*), localized terrestrial runoff (*Channel Island Fox*), or early-stage colonization (*Devil Weed* at Kelp Point) that merit follow-up verification.
+* **Non-detections (`—`):** Indicate that a species' DNA was not captured above quality thresholds in those samples, not definitive proof of island-wide absence.
+
+---
+
+## Technical Appendix: Metadata & eDNA QA/QC Log
+
+To ensure transparent, reproducible reporting, raw field logs and sequencing tables underwent automated quality assurance before analysis.
+
+### 1. Field Metadata Audit
+One exact duplicate entry (`IS-26-004`) was removed, dates and site labels were standardized, and **`r n_flagged` field samples were flagged** for review while remaining in the presence/absence dataset:
+
+* **`IS-26-006` (Kelp Point):** Missing recorded filter volume (`NA`); confirm field datasheet before quantitative volume normalization.
+* **`IS-26-009` (North Cove):** Low filter volume (`500 mL`, clogged filter); reduced water volume may lower detection probability for rare taxa at this replicate.
+
+```{r meta-qa-table}
+meta_qa |>
+  rename(`Metadata QA/QC Check` = qa_metric, Result = value) |>
+  kable(align = c("l", "r"))
+```
+
+### 2. Sequencing & Taxonomic Filtering Audit
+Reads detected in the negative field blank (`IS-26-BLK1`, including 5 trace reads of *Paralabrax clathratus*) were subtracted across all field samples prior to applying confidence thresholds. Human DNA (`Homo sapiens`), low-identity matches (`< 97%`), and low-read noise (`< 10` blank-adjusted reads) were excluded.
+
+```{r edna-qc-table}
+edna_qc |>
+  rename(
+    `Filtering Step` = filtering_step,
+    `Rows Retained` = rows_retained,
+    `Rows Removed` = rows_removed
+  ) |>
+  kable(align = c("l", "r", "r"))
+```
+
+---
+
+*Note: This report was generated from a synthetic shoreline eDNA dataset designed to demonstrate reproducible R/Quarto ecological reporting workflows.*

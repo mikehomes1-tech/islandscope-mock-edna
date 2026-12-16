@@ -1,0 +1,9 @@
+qa_metric,value
+Raw metadata rows imported,11
+Exact duplicate rows removed,1
+Duplicate sample IDs detected,IS-26-004
+Total unique samples retained,10
+Field samples,9
+Negative control blanks,1
+Field samples passing all checks,7
+Field samples flagged for review,2

@@ -1,0 +1,6 @@
+filtering_step,rows_retained,rows_removed
+Raw ASV detection rows imported,43,0
+Field sample rows (excluding negative control blanks),41,2
+After removing human/lab contaminants,39,2
+After taxonomic confidence filter (>=97% match),38,1
+After minimum read filter (>=10 blank-adjusted reads),36,2

@@ -1,0 +1,4 @@
+site_name,total_species,n_native,n_endemic,n_threatened,n_invasive,total_reads,n_site_samples,n_flagged_samples,site_description
+Seabird Bluff,8,4,1,3,0,56865,3,0,Restored rocky headland below seabird colony
+Kelp Point,7,5,0,1,1,55140,3,1,Exposed giant kelp reef shoreline
+North Cove,5,2,0,0,3,21935,3,1,Sheltered anchorage near landing pier
